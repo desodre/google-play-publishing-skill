@@ -357,11 +357,13 @@ def execute_edit(args: argparse.Namespace, plan: dict[str, Any]) -> None:
             print("Validate-only run complete; deleted staging edit.")
             return
 
-        committed = edits.commit(
-            packageName=args.package,
-            editId=edit_id,
-            changesNotSentForReview=args.changes_not_sent_for_review,
-        ).execute()
+        commit_kwargs: dict[str, Any] = {
+            "packageName": args.package,
+            "editId": edit_id,
+        }
+        if args.changes_not_sent_for_review:
+            commit_kwargs["changesNotSentForReview"] = True
+        committed = edits.commit(**commit_kwargs).execute()
         print(f"Committed Play edit {committed.get('id')} successfully.")
     except HttpError as err:
         msg = err.content.decode("utf-8", errors="replace") if hasattr(err, "content") else str(err)
