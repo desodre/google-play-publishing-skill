@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.jks
+*.keystore
+key.properties
+*-service-account*.json
+service-account*.json
+play_store_assets/
